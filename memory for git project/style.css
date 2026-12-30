@@ -1,0 +1,948 @@
+/* معرفی فونت وزیرمتن به مرورگر */
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('fonts/Vazirmatn-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('fonts/Vazirmatn-Bold.woff2') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+}
+
+/* اعمال فونت به کل اجزای سایت */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazirmatn', sans-serif !important;
+}
+/* تنظیمات پایه و فونت */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazirmatn', sans-serif;}
+
+/* --- تم روشن (پیش‌فرض) --- */
+:root {
+    --bg-color: #F0F8FF; /* آبی آسمانی بسیار روشن/یخی */
+    --text-main: #1A2530; /* سرمه‌ای تیره برای متن */
+    --box-bg: #FFFFFF; /* سفید برای پس‌زمینه باکس‌ها */
+    --accent-color: #FF7F50; /* نارنجی مرجانی جذاب */
+    --nav-bg: rgba(255, 255, 255, 0.8);
+}
+
+/* --- تم تاریک --- */
+[data-theme="dark"] {
+    --bg-color: #1e1e24; /* خاکستری زغالی تیره */
+    --text-main: #e0e0e0; /* خاکستری روشن برای متن */
+    --box-bg: #2d2d35; /* خاکستری کمی روشن‌تر برای باکس‌ها */
+    --accent-color: #9b5de5; /* بنفش نئونی/ارغوانی */
+    --nav-bg: rgba(30, 30, 36, 0.8);
+}
+
+/* اعمال رنگ‌ها با انیمیشن نرم */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* استایل هدر (نویگیشن) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    /* position:sticky;
+    top: 0; */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    z-index: 999;
+}
+
+.logo h1 {
+    font-size: 24px;
+}
+
+.logo span {
+    color: var(--accent-color); /* نقطه رنگی کنار لوگو */
+    font-size: 30px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--accent-color);
+}
+
+/* دکمه تغییر تم */
+.theme-btn {
+    background-color: transparent;
+    border: 2px solid var(--text-main);
+    color: var(--text-main);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    background-color: var(--text-main);
+    color: var(--bg-color);
+}
+
+/* استایل بخش اصلی و باکس تستی */
+.hero-section {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero-section p {
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+.test-box {
+    background-color: var(--box-bg);
+    margin: 40px auto;
+    padding: 30px;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    transition: background-color 0.4s ease, transform 0.3s ease;
+}
+
+.test-box:hover {
+    transform: translateY(-5px);
+}
+
+.play-btn {
+    background-color: var(--accent-color);
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, filter 0.3s ease;
+}
+
+.play-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+/* --- آپدیت رنگ پس‌زمینه تم روشن به آبی آسمانی ملایم --- */
+:root {
+    --bg-color: #E3F2FD; /* این همون آبی خوش‌رنگی هست که خواستی */
+}
+[data-theme="dark"] {
+    --bg-color: #1a1a24; /* در حالت تاریک همون زغالی می‌مونه */
+}
+
+/* --- استایل‌های جدید لیست اپیزودها --- */
+.episodes-container {
+    max-width: 1000px; /* عرض بیشتر برای باکس‌های بزرگتر */
+    margin: 60px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* فاصله بین باکس‌ها */
+}
+
+/* استایل باکس بزرگ هر اپیزود */
+.episode-card {
+    position: relative;
+    background-color: var(--box-bg);
+    border-radius: 20px;
+    display: flex;
+    min-height: 280px; /* ارتفاع بیشتر باکس */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    overflow: hidden; /* بیرون‌زدگی‌ها را پنهان می‌کند */
+    transition: transform 0.3s ease, background-color 0.4s ease;
+}
+
+.episode-card:hover {
+    transform: translateY(-5px); /* افکت بالا رفتن هنگام هاور */
+}
+
+/* جادوی تصویر سمت چپ و افکت محو شدن */
+.episode-image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 55%; /* تصویر 55 درصد سمت چپ را می‌گیرد */
+    background-size: cover;
+    background-position: center left;
+    
+    /* افکت محو شدن: از سمت چپ پررنگ است و به سمت راست (مرکز باکس) نامرئی می‌شود */
+    -webkit-mask-image: linear-gradient(to right, black 50%, transparent 100%);
+    mask-image: linear-gradient(to right, black 50%, transparent 100%);
+    z-index: 1;
+}
+
+/* محتوای متنی سمت راست */
+.episode-content {
+    position: relative;
+    z-index: 2; /* متن باید روی تصویر قرار بگیرد */
+    width: 60%; 
+    padding: 40px;
+    margin-right: 0; /* در زبان فارسی متن از راست شروع می‌شود */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.episode-number {
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.episode-content h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.episode-content p {
+    opacity: 0.8;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    font-size: 15px;
+    /* محدود کردن متن به 3 خط برای زیبایی (در صورت طولانی بودن) */
+    display: -webkit-box;
+    -webkit-line-clap: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+/* بخش دکمه‌ها - قفل کردن در یک خط افقی */
+.actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap; /* جلوگیری از رفتن دکمه به خط پایین */
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    width: 100%;
+}
+
+/* تنظیم دقیق اندازه، ارتفاع و جلوگیری از به هم ریختگی */
+.play-btn {
+    flex: 1;
+    min-width: 0; /* کلید اصلی برای اینکه دکمه‌ها در فضای کم نشکنند و کنار هم بمانند */
+    height: 46px;
+    padding: 0 10px;
+    font-size: 14px;
+    border-radius: 23px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    white-space: nowrap; /* جلوگیری از شکستن متن داخل دکمه */
+}
+.video-btn {
+    flex: 1;
+    min-width: 0; /* کلید اصلی برای اینکه دکمه‌ها در فضای کم نشکنند و کنار هم بمانند */
+    height: 46px;
+    padding: 0 10px;
+
+    font-size: 14px;
+    border-radius: 23px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    white-space: nowrap; /* جلوگیری از شکستن متن داخل دکمه */
+}
+
+/* دکمه اول (بشنوید) */
+.play-btn {
+    background-color: var(--accent-color);
+    color: #ffffff !important;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, filter 0.3s ease;
+}
+
+.play-btn:hover {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+}
+
+/* دکمه دوم (تماشای ویدیو) */
+.video-btn {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 2px solid var(--text-main);
+    transition: all 0.3s ease;
+}
+
+.video-btn:hover {
+    background-color: var(--text-main);
+    color: var(--bg-color);
+}
+/* ========================================= */
+/* --- استایل‌های پاپ‌آپ لاگین (Modal) --- */
+/* ========================================= */
+
+/* لایه پس‌زمینه تار که کل صفحه رو می‌پوشونه */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* رنگ مشکی نیمه‌شفاف */
+    backdrop-filter: blur(10px); /* جادوی تار کردن پس‌زمینه */
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* بالاتر از همه چیز حتی هدر */
+    
+    /* مخفی بودن در حالت پیش‌فرض */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* کلاسی که وقتی پاپ‌آپ باز میشه توسط جاوااسکریپت اضافه میشه */
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* باکس اصلی لاگین */
+.modal-content {
+    position: relative;
+    background-color: var(--box-bg);
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    
+    /* انیمیشن افتادن باکس از بالا */
+    transform: translateY(-50px) scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+/* دکمه ضربدر بستن */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    left: 20px; /* سمت چپ قرار دادیم چون فارسی راست‌چینه */
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: var(--accent-color);
+}
+
+/* استایل فیلدها و دکمه‌ها (مشابه قبل) */
+.login-header { margin-bottom: 40px; }
+.login-header h2 { font-size: 32px; margin-bottom: 5px; }
+.login-header span { color: var(--accent-color); font-size: 38px; }
+.login-header p { font-size: 15px; opacity: 0.7; }
+
+.input-group { margin-bottom: 25px; text-align: right; }
+.input-group label { display: block; margin-bottom: 10px; font-size: 14px; font-weight: bold; }
+.input-group input {
+    width: 100%; padding: 14px 15px;
+    border: 2px solid rgba(150, 150, 150, 0.2);
+    border-radius: 12px; background-color: var(--bg-color);
+    color: var(--text-main); font-size: 15px; outline: none;
+    transition: border-color 0.3s ease; direction: ltr;
+}
+.input-group input:focus { border-color: var(--accent-color); }
+
+.auth-btn, .guest-btn {
+    width: 100%; padding: 14px; border-radius: 12px;
+    font-size: 15px; font-weight: bold; cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.auth-btn {
+    background-color: var(--accent-color); color: #fff !important;
+    border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+.auth-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+.divider { margin: 30px 0; font-size: 13px; opacity: 0.6; position: relative; }
+.divider::before, .divider::after {
+    content: ""; position: absolute; top: 50%; width: 38%;
+    height: 1px; background-color: var(--text-main); opacity: 0.3;
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+.guest-btn {
+    background-color: transparent; color: var(--text-main);
+    border: 2px solid var(--text-main);
+}
+.guest-btn:hover { background-color: var(--text-main); color: var(--bg-color); }
+/* تا پایان لاگین پیج */
+/* ========================================= */
+/* --- استایل‌های پلیر صوتی چسبان --- */
+/* ========================================= */
+
+/* ========================================= */
+/* --- استایل‌های پلیر پیشرفته مموری باکس --- */
+/* ========================================= */
+.new-audio-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(150, 150, 150, 0.2);
+    padding: 15px 40px;
+    z-index: 1000;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+}
+.new-audio-player.show { transform: translateY(0); }
+
+/* دکمه بستن */
+.close-new-btn {
+    position: absolute; top: 12px; left: 20px;
+    background: none; border: none; font-size: 16px;
+    color: var(--text-main); cursor: pointer; opacity: 0.5; transition: 0.3s;
+}
+.close-new-btn:hover { opacity: 1; color: #ff4757; transform: scale(1.1); }
+
+/* ساختار داخلی پلیر */
+.player-container {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 30px; max-width: 1100px; margin: 0 auto;
+}
+
+/* بخش اطلاعات */
+.player-info-box { flex: 1; min-width: 150px; }
+.player-info-box h4 { font-size: 15px; margin-bottom: 5px; color: var(--text-main); white-space: nowrap; }
+.player-info-box span { font-size: 12px; color: var(--accent-color); font-weight: bold; }
+
+/* کنترل‌های گرافیکی (دکمه‌های ۱۵ ثانیه) */
+.player-controls-box { display: flex; align-items: center; gap: 20px; direction: ltr; }
+.skip-btn {
+    background: none; border: none; color: var(--text-main);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; opacity: 0.7; transition: 0.2s; font-family: 'Vazirmatn';
+}
+.skip-btn:hover { opacity: 1; color: var(--accent-color); transform: translateY(-2px); }
+.skip-btn span { font-size: 10px; margin-top: 4px; font-weight: bold; }
+
+.play-pause-btn {
+    background: var(--accent-color); color: #fff; border: none;
+    width: 50px; height: 50px; border-radius: 50%; font-size: 18px;
+    cursor: pointer; display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: 0.2s;
+}
+.play-pause-btn:hover { transform: scale(1.08); filter: brightness(1.1); }
+
+/* ویژوالایزر شکل موج */
+.waveform-container { flex: 3; display: flex; flex-direction: column; gap: 8px; width: 100%; overflow: hidden; }
+#waveform { width: 100%; cursor: pointer; }
+.time-display { display: flex; justify-content: flex-end; font-size: 12px; color: var(--text-main); font-weight: bold; opacity: 0.8; direction: ltr; }
+
+/* دکمه میوت */
+.player-actions-box { flex: 0.5; display: flex; justify-content: flex-end; }
+.mute-btn { background: none; border: none; color: var(--text-main); cursor: pointer; opacity: 0.7; transition: 0.2s; }
+.mute-btn:hover { opacity: 1; color: var(--accent-color); }
+.mute-btn.muted { color: #ff4757; opacity: 1; }
+/* استایل چینش دکمه میوت و نوار صدا */
+/* استایل چینش بخش صدا */
+.player-actions-box { flex: 0.5; display: flex; justify-content: flex-end; }
+
+.volume-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+/* باکس عمودی نگهدارنده نوار صدا */
+.volume-slider-wrapper {
+    position: absolute;
+    bottom: 30px; /* قرارگیری بالای دکمه */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--box-bg);
+    border: 1px solid rgba(150,150,150,0.2);
+    border-radius: 12px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
+    padding: 15px 10px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* افکت مخفی بودن در حالت عادی */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ظاهر شدن با هاور کردن موس روی دکمه صدا */
+.volume-container:hover .volume-slider-wrapper {
+    opacity: 1;
+    visibility: visible;
+    bottom: 45px;
+}
+
+/* خودِ نوار صدا که چرخیده */
+.volume-slider-vertical {
+    -webkit-appearance: none; appearance: none;
+    width: 100px; /* این در واقع همون ارتفاعه چون ۹۰ درجه میچرخه */
+    height: 6px;
+    border-radius: 5px;
+    outline: none;
+    cursor: pointer;
+    direction: ltr;
+    
+    /* چرخاندن نوار به حالت عمودی */
+    transform: rotate(-90deg);
+    
+    /* استایل اولیه (کامل پر شده) */
+    background: linear-gradient(to right, var(--accent-color) 100%, rgba(150, 150, 150, 0.3) 100%);
+}
+
+/* دکمه لغزان (توپک) روی نوار */
+.volume-slider-vertical::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--accent-color);
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.1s;
+}
+.volume-slider-vertical::-webkit-slider-thumb:hover { transform: scale(1.3); }
+
+
+
+
+/* نمایش در موبایل (کمی بزرگتر و وسط‌چین) */
+@media (max-width: 768px) {
+    .player-actions-box { display: flex; justify-content: center; width: 100%; order: 4; margin-top: 15px; }
+}
+/* نمایش در موبایل */
+@media (max-width: 768px) {
+    .player-actions-box { 
+        display: flex; /* در موبایل هم نمایش داده بشه */
+        justify-content: center; 
+        width: 100%; 
+        order: 4; 
+        margin-top: 15px; 
+    }
+    .volume-slider { width: 120px; }
+}
+/* --- اصلاحیه مهم: جلوگیری از پوشانده شدن محتوا توسط پلیر شناور --- */
+body {
+    /* ارتفاع پلیر شناور حدود 100 تا 120 پیکسل است */
+    padding-bottom: 120px; 
+}
+
+/* --- استایل بخش تیم --- */
+.podcast-team-section {
+    padding: 80px 20px;
+    background-color: transparent; /* یا رنگ پس‌زمینه سایتت */
+}
+
+.team-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.team-header h2 {
+    font-size: 2rem;
+    color: var(--text-main, #fff);
+    margin-bottom: 10px;
+}
+
+.team-grid {
+    display: grid;
+    /* تنظیمات برای موبایل (یک ستونه) */
+    grid-template-columns: 1fr; 
+    gap: 20px;
+    max-width: 1200px; /* فضای کل کارت‌ها را کمی عریض‌تر کردیم */
+    margin: 0 auto;
+}
+
+/* تنظیمات برای تبلت (دو ستونه) */
+@media (min-width: 768px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* تنظیمات برای دسکتاپ (چهار ستونه) */
+@media (min-width: 1024px) {
+    .team-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.team-card {
+    background: var(--box-bg, #1a1a1a);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color, #FF7F50);
+}
+
+.card-image-wrapper {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--accent-color, #FF7F50);
+    /* جلوگیری از پیکسل‌پیکسل شدن در حاشیه‌ها */
+    transform: translateZ(0);
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* بهبود شفافیت و کیفیت رندر تصویر در مرورگر */
+    image-rendering: -webkit-optimize-contrast;
+    backface-visibility: hidden;
+}
+
+.team-card h3 {
+    margin: 0 0 5px 0;
+    color: var(--text-main, #fff);
+}
+
+.team-card .role {
+    display: block;
+    color: var(--accent-color, #FF7F50);
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.team-card p {
+    color: var(--text-muted, #a0a0a0);
+    line-height: 1.5;
+    font-size: 0.9rem;
+}
+/* تنظیمات لینک کلیک‌پذیر لوگو */
+/* تنظیمات پایه لینک لوگو */
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-main, #ffffff);
+    transition: color 0.3s ease;
+}
+
+/* استایل عکس لوگو */
+.header-logo {
+    width: 42px;
+    height: auto;
+    border: none !important;
+    background: transparent;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+}
+
+/* استایل عنوان مموری باکس */
+.logo-link h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* --- افکت هاور هم‌زمان (عکس + متن) --- */
+.logo-link:hover .header-logo {
+    transform: scale(1.12) rotate(-3deg); /* بزرگ‌نمایی نرم همراه با چرخش بسیار ملایم */
+    filter: drop-shadow(0 0 8px rgba(255, 127, 80, 0.6)); /* ایجاد هاله نوری دقیقاً دور خودِ طرح لوگو */
+}
+
+.logo-link:hover h1 {
+    color: var(--accent-color, #FF7F50); /* تغییر رنگ متن به رنگ اصلی سایت */
+    text-shadow: 0 0 10px rgba(255, 127, 80, 0.3); /* درخشش ملایم پشت متن */
+}
+/* =========================================
+   بخش پلتفرم‌های شنیدن پادکست
+   ========================================= */
+.platforms-section {
+    padding: 40px 20px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.platforms-title {
+    font-size: 1.2rem;
+    color: var(--text-muted, #a0a0a0);
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.platforms-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.platform-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--box-bg, #1a1a1a);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 22px;
+    border-radius: 50px; /* طراحی دکمه‌ای و بیضی شکل مدرن */
+    text-decoration: none;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.platform-icon {
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+}
+
+.platform-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.platform-name {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: var(--text-main, #ffffff);
+}
+
+.platform-action {
+    font-size: 0.75rem;
+    color: var(--text-muted, #a0a0a0);
+}
+
+/* افکت‌های اختصاصی هنگام هاور روی هر پلتفرم */
+.platform-card:hover {
+    transform: translateY(-4px);
+}
+
+/* رنگ نوری و بردر اختصاصی کست‌باکس */
+.platform-card.castbox:hover {
+    border-color: #ff6b00;
+    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.25);
+}
+
+/* رنگ نوری و بردر اختصاصی اسپاتیفای */
+.platform-card.spotify:hover {
+    border-color: #1db954;
+    box-shadow: 0 6px 20px rgba(29, 185, 84, 0.25);
+}
+
+/* رنگ نوری و بردر اختصاصی اپل پادکست */
+.platform-card.apple:hover {
+    border-color: #d860f8;
+    box-shadow: 0 6px 20px rgba(216, 96, 248, 0.25);
+}
+
+/* رنگ نوری و بردر اختصاصی یوتیوب */
+.platform-card.youtube:hover {
+    border-color: #ff0000;
+    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.25);
+}
+
+/* واکنش‌گرایی برای موبایل */
+@media (max-width: 600px) {
+    .platforms-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .platform-card {
+        padding: 10px 15px;
+        justify-content: center;
+    }
+}
+.platform-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.platform-icon svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+/* افکت بزرگ‌نمایی ملایم لوگوی برند موقع هاور */
+.platform-card:hover .platform-icon svg {
+    transform: scale(1.15);
+}
+/* =========================================
+   استایل‌های منوی موبایل (Mobile Navigation)
+   ========================================= */
+
+/* دکمه همبرگری در حالت دسکتاپ مخفی است */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.menu-toggle .bar {
+    height: 3px;
+    width: 100%;
+    background-color: var(--text-main, #ffffff);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    /* نمایش دکمه همبرگری */
+    .menu-toggle {
+        display: flex;
+        position: relative;
+        z-index: 10002;
+    }
+
+    /* تبدیل منو به کشوی تمام‌صفحه مدرن با پس‌زمینه نیمه‌شفاف */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(15, 15, 20, 0.95);
+        backdrop-filter: blur(10px); /* افکت بلور شیشه‌ای پشت منو */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease-in-out;
+        z-index: 10001;
+    }
+
+    /* حالت فعال شدن منو */
+    .nav-menu.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .nav-menu ul li a {
+        font-size: 1.4rem;
+        font-weight: bold;
+    }
+
+    /* تبدیل خطوط همبرگری به X */
+    .menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(8.5px) rotate(45deg);
+    }
+    .menu-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-8.5px) rotate(-45deg);
+    }
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .player-container { flex-wrap: wrap; gap: 15px; }
+    .player-info-box { width: 100%; text-align: center; }
+    .waveform-container { order: 2; width: 100%; flex: none; }
+    .player-controls-box { order: 3; width: 100%; justify-content: center; }
+    .player-actions-box { display: none; /* مخفی کردن میوت در موبایل برای فضای بیشتر */ }
+}
+/* ریسپانسیو (برای صفحه نمایش موبایل) */
+@media (max-width: 768px) {
+    .episode-card {
+        flex-direction: column;
+        min-height: auto;
+    }
+    .episode-image {
+        position: relative;
+        width: 100%;
+        height: 250px;
+        /* در موبایل، عکس از بالا پررنگ و رو به پایین محو می‌شود */
+        -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    }
+    .episode-content {
+        width: 100%;
+        padding: 25px;
+        margin-top: -80px; /* کشیدن متن روی قسمت محو شده عکس */
+    }
+}

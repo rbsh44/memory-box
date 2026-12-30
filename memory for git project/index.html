@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پادکست مموری باکس | Memory Box</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="./wavesurfer.min.js"></script>
+    <link rel="icon" type="image/png" href="./images/Picsart_26-08-21_12-38-44-982.png">
+    
+</head>
+<body>
+
+    <!-- هدر سایت -->
+    <header class="navbar">
+        <div class="logo">
+    <a href="index.html" class="logo-link">
+        <img src="./images/Picsart_26-08-21_12-37-10-120.png" alt="لوگوی مموری باکس" class="header-logo">
+        <h1>مموری باکس</h1>
+    </a>
+</div>
+        <!-- دکمه منوی همبرگری برای موبایل -->
+    <button class="menu-toggle" id="menu-toggle" aria-label="باز کردن منو">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <!-- منوی اصلی -->
+    <nav class="nav-menu" id="nav-menu">
+        <ul>
+            <li><a href="#">صفحه اصلی</a></li>
+            <li><a href="#">اپیزودها</a></li>
+            <li><a href="#podcast-team">تیم ما</a></li>
+            <li><a href="#" id="open-login-btn" class="login-btn">ورود / ثبت‌نام</a></li>
+        </ul>
+    </nav>
+        <!-- دکمه تغییر تم -->
+        <button id="theme-toggle" class="theme-btn">🌙 تاریک</button>
+    </header>
+   <!-- بخش پلتفرم‌های پادکست -->
+<section class="platforms-section">
+    <div class="container">
+        <h3 class="platforms-title">پادکست مموری باکس را در پلتفرم دلخواه خود بشنوید</h3>
+        
+        <div class="platforms-grid">
+            <!-- کست‌باکس -->
+            <a href="https://castbox.fm" target="_blank" rel="noopener noreferrer" class="platform-card castbox">
+                <div class="platform-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="#FF6B00">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm-2.25-4.5c0 1.24 1.01 2.25 2.25 2.25s2.25-1.01 2.25-2.25S13.24 9.75 12 9.75 9.75 10.76 9.75 12z"/>
+                    </svg>
+                </div>
+                <div class="platform-info">
+                    <span class="platform-name">Castbox</span>
+                    <span class="platform-action">کست‌باکس</span>
+                </div>
+            </a>
+
+            <!-- اسپاتیفای -->
+            <a href="https://spotify.com" target="_blank" rel="noopener noreferrer" class="platform-card spotify">
+                <div class="platform-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="#1DB954">
+                        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.308-1.758-8.793-.963-.335.077-.67-.133-.746-.469-.077-.334.132-.67.467-.746 3.809-.87 7.076-.496 9.722 1.122.294.18.386.563.207.857zm1.233-2.743c-.226.367-.706.482-1.072.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.125-.852-.106-.977-.518-.125-.413.106-.853.518-.978 3.632-1.102 8.147-.568 11.239 1.332.366.226.482.707.257 1.073zm.11-2.857C14.706 8.94 8.27 8.727 4.542 9.858c-.506.153-1.037-.133-1.19-.64-.152-.507.134-1.037.641-1.19 4.29-1.302 11.385-1.05 15.753 1.545.456.27.608.864.337 1.32-.27.457-.864.608-1.32.338z"/>
+                    </svg>
+                </div>
+                <div class="platform-info">
+                    <span class="platform-name">Spotify</span>
+                    <span class="platform-action">اسپاتیفای</span>
+                </div>
+            </a>
+
+            <!-- اپل پادکست -->
+            <a href="https://podcasts.apple.com" target="_blank" rel="noopener noreferrer" class="platform-card apple">
+                <div class="platform-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="#D860F8">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 12v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </div>
+                <div class="platform-info">
+                    <span class="platform-name">Apple Podcasts</span>
+                    <span class="platform-action">اپل پادکست</span>
+                </div>
+            </a>
+
+            <!-- یوتیوب -->
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="platform-card youtube">
+                <div class="platform-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="#FF0000">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </div>
+                <div class="platform-info">
+                    <span class="platform-name">YouTube</span>
+                    <span class="platform-action">یوتیوب</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+   <!-- بخش اصلی: لیست اپیزودها -->
+    <main class="episodes-container">
+        
+        <!-- باکس اپیزود شماره ۱ -->
+        <article class="episode-card">
+            <!-- تصویر در سمت چپ (با CSS و افکت محو قرار می‌گیرد) -->
+            <!-- آدرس عکست رو میتونی در ویژگی style زیر تغییر بدی -->
+            <div class="episode-image" style="background-image: url('https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=1000&auto=format&fit=crop');"></div>
+            
+            <!-- محتوای متنی در سمت راست -->
+            <div class="episode-content">
+                <span class="episode-number">اپیزود ۱</span>
+                <h3>نقطه شروع: چگونه مسیرمان را پیدا کنیم؟</h3>
+                <p>در این قسمت از مموری باکس، به سراغ تجربه زندگی فردی رفتیم که پس از سال‌ها درگیری با چالش‌های مختلف، مسیر واقعی خودش را پیدا کرد. یک گفتگوی عمیق درباره تصمیم‌های سخت...</p>
+                
+                <div class="actions">
+                    <button class="play-btn episode-play" data-title="نقطه شروع: چگونه مسیرمان را پیدا کنیم؟" data-audio="./audio/test2.mp3">▶ بشنوید</button>
+                    <button class="video-btn">📺 تماشای ویدیو</button>
+                </div>
+            </div>
+        </article>
+
+        <!-- باکس اپیزود شماره ۲ -->
+        <article class="episode-card">
+            <div class="episode-image" style="background-image: url('https://images.unsplash.com/photo-1581547848545-a75a2634ba23?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
+            
+            <div class="episode-content">
+                <span class="episode-number">اپیزود ۲</span>
+                <h3>عبور از ترس‌ها در لحظات حساس</h3>
+                <p>داستان مواجهه با بزرگترین ترس‌ها و تبدیل آن‌ها به نقطه قوت. در این لایو اکسپرینس می‌شنویم که چطور می‌توان در تاریک‌ترین لحظات، بهترین تصمیم‌ها را گرفت...</p>
+                
+                <div class="actions">
+    <button class="play-btn episode-play" data-title="عبور از ترس‌ها در لحظات حساس" data-audio="./audio/test.m4a">▶ بشنوید</button>
+    <button class="video-btn">📺 تماشای ویدیو</button>
+</div>
+            </div>
+        </article>
+        <article class="episode-card">
+            <!-- تصویر در سمت چپ (با CSS و افکت محو قرار می‌گیرد) -->
+            <!-- آدرس عکست رو میتونی در ویژگی style زیر تغییر بدی -->
+            <div class="episode-image" style="background-image: url('https://images.unsplash.com/photo-1580280785800-23d12b76445e?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
+            
+            <!-- محتوای متنی در سمت راست -->
+            <div class="episode-content">
+                <span class="episode-number">اپیزود 3</span>
+                <h3>نقطه شروع: چگونه مسیرمان را پیدا کنیم؟</h3>
+                <p>در این قسمت از مموری باکس، به سراغ تجربه زندگی فردی رفتیم که پس از سال‌ها درگیری با چالش‌های مختلف، مسیر واقعی خودش را پیدا کرد. یک گفتگوی عمیق درباره تصمیم‌های سخت...</p>
+                
+                <div class="actions">
+                    <button class="play-btn">▶ بشنوید</button>
+                    <button class="video-btn">📺 تماشای ویدیو</button>
+                </div>
+            </div>
+        </article>
+
+    </main>
+    <!-- ========================================= -->
+    <!-- پلیر صوتی چسبان اختصاصی سایت -->
+    <!-- ========================================= -->
+    <!-- ========================================= -->
+<!-- پلیر صوتی پیشرفته و جدید مموری باکس -->
+<!-- ========================================= -->
+<div id="new-audio-player" class="new-audio-player">
+    <button id="close-new-player" class="close-new-btn" title="بستن پلیر">✖</button>
+
+    <div class="player-container">
+        
+        <!-- اطلاعات اپیزود -->
+        <div class="player-info-box">
+            <h4 id="new-player-title">نام اپیزود</h4>
+            <span>مموری باکس</span>
+        </div>
+
+        <!-- کنترلرهای گرافیکی (جلو، عقب، پلی) -->
+        <div class="player-controls-box">
+            <button id="skip-back" class="skip-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>
+                <span>۱۵- ثانیه</span>
+            </button>
+            
+            <button id="main-play-pause" class="play-pause-btn">▶</button>
+            
+            <button id="skip-forward" class="skip-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg>
+                <span>۱۵+ ثانیه</span>
+            </button>
+        </div>
+
+        <!-- ویژوالایزر (شکل موج واقعی صدا) -->
+        <div class="waveform-container">
+            <div id="waveform"></div>
+            <div class="time-display">
+                <span id="current-wave-time">0:00</span> / <span id="total-wave-time">0:00</span>
+            </div>
+        </div>
+
+        <!-- دکمه بی‌صدا و نوار کنترل صدای عمودی -->
+        <div class="player-actions-box">
+            <div class="volume-container">
+                <button id="mute-btn" class="mute-btn" title="صدا">
+                    <svg id="volume-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+                
+                <!-- باکسی که با رفتن روی دکمه به سمت بالا باز می‌شود -->
+                <div class="volume-slider-wrapper">
+                    <input type="range" id="volume-slider" class="volume-slider-vertical" min="0" max="1" step="0.01" value="1" title="تنظیم صدا">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+    
+    <!-- از اینجا به پایین کد صفحه لاگین است  -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="login-box modal-content">
+            <button id="close-modal-btn" class="close-btn">&times;</button>
+            
+            <div class="login-header">
+                <h2>مموری باکس <span>.</span></h2>
+                <p>برای شنیدن ناگفته‌ها وارد شوید</p>
+            </div>
+
+            <form action="#" method="POST">
+                <div class="input-group">
+                    <label for="email">ایمیل شما</label>
+                    <input type="email" id="email" placeholder="example@mail.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">رمز عبور</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="auth-btn">ورود / ثبت‌نام</button>
+            </form>
+
+            <div class="divider">یا</div>
+
+            <button id="guest-btn" class="guest-btn">✨ مهمان ما باشید</button>
+        </div>
+    </div>
+    <!-- بخش تیم پادکست -->
+<section id="podcast-team" class="podcast-team-section">
+    <div class="container">
+        <div class="team-header">
+            <h2>تیم مموری باکس</h2>
+            <p>صداهایی که خاطرات را برای شما روایت می‌کنند</p>
+        </div>
+
+        <div class="team-grid">
+            <!-- کارت نفر اول -->
+            <div class="team-card">
+                <div class="card-image-wrapper">
+                    <img src="./images/reza.jpg" alt="رضا باذوق">
+                </div>
+                <h3>رض</h3>
+                <span class="role">میزبان و توسعه‌دهنده</span>
+                <p>بیکاری که تایمش رو با فرمول وان و فوتبال پر میکنه </p>
+            </div>
+
+             <!-- کارت نفر دوم -->
+            <div class="team-card">
+                <div class="card-image-wrapper">
+                    <img src="./images/sadra.png" alt="نام همکار">
+                </div>
+                <h3>صدی</h3>
+                <span class="role">تصویر بردار و صدا بردار </span>
+                <p>گیمر ، خوابالو ، تاریخ‌دان ، گلی از  گل های بهشت و شوشویی مهشاد ، علاقه‌مند به چپی (روی گوشی پایینی )</p>
+            </div>
+
+            <!-- کارت نفر سوم -->
+            <div class="team-card">
+                <div class="card-image-wrapper">
+                    <img src="./images/mahimo.png" alt="نام همکار">
+                </div>
+                <h3> مهیمو</h3>
+                <span class="role">توسعه دهنده و نویسنده  </span>
+                <p>علاقه‌مند به راستی (روی گوشی بالایی )   ، حامی حیوانات ، بچه دوست و  یکی از خلاق ترین انسان هایی که دیدم </p>
+            </div>
+
+            <!-- کارت نفر چهارم -->
+            <div class="team-card">
+                <div class="card-image-wrapper">
+                    <img src="./images/sety.png" alt="نام همکار">
+                </div>
+                <h3>ستایش سنپای</h3>
+                <span class="role">گرافیست ارشد و نویسنده </span>
+                <p>گربه پرسن ،یکی از خلاق ترین انسان هایی که دیدم، دست به دوربین و دارای دکتری انیمه بینی ، جدیدا فرمول وان هم میبینه </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>
